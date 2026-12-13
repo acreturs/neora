@@ -27,8 +27,8 @@ Requirements: Python 3.10+, Node.js 20+, `ffmpeg`, and [Ollama](https://ollama.c
 About 10 GB of free disk space for the models. A GPU helps but is not required.
 
 ```bash
-git clone <this repository>
-cd neora-abgabe
+git clone https://github.com/acreturs/neora.git
+cd neora
 ./start.sh
 ```
 
