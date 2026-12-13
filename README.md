@@ -107,8 +107,15 @@ PYTHONPATH=core backend/.venv/bin/python -m pytest -q core/tests      # 15 unit 
 
 ## Training and evaluation
 
-No model weights were fine-tuned for the demo. What we call training here is (a) building and voicing the data and
-(b) the overnight search for the best architecture around an unchanged small model.
+The demo runs on the unchanged Gemma 4 E4B. Our work went into three things:
+
+1. **Building and voicing data** – test sets and 1,502 training cases in 12 languages (`training/audio/`).
+2. **Searching for the best architecture** around a small model in an overnight run (`training/optimierung/`).
+3. **LoRA fine-tuning** (rank 16, on extraction turns derived from the training split) of several small models in
+   that run. It did not help significantly: with our architecture the base model was already at the ceiling
+   (report, section 5.5: Gemma 4 E4B 1.000 vs. 0.994 on `hard-dev`, not significant). We therefore ship the base
+   model, which also keeps the export to the phone simple. The fine-tuning scripts and adapters ran on a university
+   cluster and are not part of this repository.
 
 | Path | What it does | Runs locally? |
 |---|---|---|
