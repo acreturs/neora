@@ -1,0 +1,2 @@
+{"pipeline": "core", "harness": "fallwahl", "model": "medgemma-e4b", "prompt_file": "knowledge/prompts/fallwahl_v1.md",
+ "params": {"temperature": 0, "max_tokens": 700}, "dialog": "erster_satz", "max_runden": 6, "sim_model": "medgemma-e4b"}

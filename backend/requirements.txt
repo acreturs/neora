@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-multipart
+requests
+numpy
+faster-whisper
+lingua-language-detector
+pytest

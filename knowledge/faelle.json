@@ -1,0 +1,22 @@
+{
+  "version": "mstart-flach-v1",
+  "hinweis": "Flache mSTaRT-Fälle. Vor echtem Einsatz gegen die offizielle mSTaRT-Vorlage prüfen.",
+  "punkte": {
+    "gehfaehig":         {"typ": "bool", "text": "kann selbst gehen",          "frage": "Kann die Person selbst gehen?",           "nachhaken": "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?"},
+    "kritische_blutung": {"typ": "bool", "text": "starke, lebensbedrohliche Blutung", "frage": "Gibt es eine starke Blutung?",     "nachhaken": "Spritzt oder läuft Blut stark aus einer Wunde – ja oder nein?"},
+    "atmet":             {"typ": "bool", "text": "atmet",                      "frage": "Atmet die Person?",                       "nachhaken": "Kopf überstrecken, sehen, hören, fühlen – ist Atmung da?"},
+    "atemfrequenz":      {"typ": "int",  "text": "Atemfrequenz pro Minute",    "frage": "Wie schnell atmet sie pro Minute?",       "nachhaken": "Zähl 15 Sekunden die Atemzüge und sag mir die Zahl.", "min": 0, "max": 80},
+    "radialispuls":      {"typ": "bool", "text": "Radialispuls tastbar",       "frage": "Ist der Puls am Handgelenk tastbar?",     "nachhaken": "Zwei Finger innen ans Handgelenk, daumenseitig – spürst du einen Puls?"},
+    "befolgt":           {"typ": "bool", "text": "befolgt Aufforderungen",     "frage": "Befolgt die Person Aufforderungen?",      "nachhaken": "Sag ihr: ‚Drück meine Hand.‘ – macht sie das?"}
+  },
+  "reihenfolge": ["gehfaehig", "kritische_blutung", "atmet", "atemfrequenz", "radialispuls", "befolgt"],
+  "faelle": [
+    {"id": "G1", "kategorie": "gruen",   "wenn": {"gehfaehig": true}},
+    {"id": "R1", "kategorie": "rot",     "wenn": {"gehfaehig": false, "kritische_blutung": true}, "massnahme": "Blutung sofort stillen (Druckverband/Tourniquet)."},
+    {"id": "S1", "kategorie": "schwarz", "wenn": {"gehfaehig": false, "kritische_blutung": false, "atmet": false}},
+    {"id": "R2", "kategorie": "rot",     "wenn": {"gehfaehig": false, "kritische_blutung": false, "atmet": true, "atemfrequenz": ">30"}},
+    {"id": "R3", "kategorie": "rot",     "wenn": {"gehfaehig": false, "kritische_blutung": false, "atmet": true, "atemfrequenz": "<=30", "radialispuls": false}},
+    {"id": "R4", "kategorie": "rot",     "wenn": {"gehfaehig": false, "kritische_blutung": false, "atmet": true, "atemfrequenz": "<=30", "radialispuls": true, "befolgt": false}},
+    {"id": "Y1", "kategorie": "gelb",    "wenn": {"gehfaehig": false, "kritische_blutung": false, "atmet": true, "atemfrequenz": "<=30", "radialispuls": true, "befolgt": true}}
+  ]
+}

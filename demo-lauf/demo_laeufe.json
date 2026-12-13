@@ -1,0 +1,614 @@
+[
+ {
+  "zeit_utc": "2026-12-12T16:30:16",
+  "eingabe": "text",
+  "gesagt": "vor mir liegt ein patient 38 Jahre alt, regelmässige Atmung, hat schwache periphere Pulse mit einem GCS von 8, nicht intbationspflichtig",
+  "sprache": null,
+  "befunde": {},
+  "rueckfrage": null,
+  "kategorie": "gelb",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-12T16:31:06",
+  "eingabe": "text",
+  "gesagt": "Frau, sitzt am Boden, kann nicht aufstehen, Bein spritzt richtig, massive Blutung am Oberschenkel.",
+  "sprache": null,
+  "befunde": {},
+  "rueckfrage": null,
+  "kategorie": "rot",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-12T16:32:12",
+  "eingabe": "text",
+  "gesagt": "Kann nicht aufstehen, Schnappatmung, nicht ansprechbar.",
+  "sprache": null,
+  "befunde": {},
+  "rueckfrage": null,
+  "kategorie": "rot",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-12T18:37:09",
+  "eingabe": "text",
+  "gesagt": null,
+  "sprache": null,
+  "befunde": {},
+  "rueckfrage": null,
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T09:42:03",
+  "eingabe": "text",
+  "gesagt": "Patient vor mir, ungefähr 40 jahre alt, sieht sehr bleich aus, ist aber wach und ansprechbar. pupillenrefelx ist verschwunden",
+  "sprache": null,
+  "befunde": {},
+  "rueckfrage": "Ist der Patient gehfähig? (Kann der Patient selbstständig gehen?)",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T11:26:23",
+  "eingabe": "text",
+  "gesagt": "mann mitte 50 liegt auf dem boden mit einer metall stange im fuß",
+  "sprache": null,
+  "befunde": {},
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "gehfaehig: gegencheck"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T11:52:42",
+  "eingabe": "text",
+  "gesagt": "patient hat keinen Kreislauf",
+  "sprache": null,
+  "befunde": {
+   "radialispuls": false
+  },
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Atmet sie? Atemfrequenz pro Minute?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T12:16:46",
+  "eingabe": "text",
+  "gesagt": "mann Mitte 50 liegt auf dem rücken und der Ellenbogen steht leicht ab",
+  "sprache": null,
+  "befunde": {},
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T15:26:02",
+  "eingabe": "sprache",
+  "gesagt": "Yo, yo, yo, hier liegt ein Mann, der kann nicht mehr laufen und ich sehe ihn nicht wirklich atmen, aber ich bin mir nichts besitzt.",
+  "sprache": "de",
+  "befunde": {
+   "gehfaehig": false
+  },
+  "rueckfrage": "Noch kurz: Atemfrequenz pro Minute? Starke Blutung? Atmet sie?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "atmet: gegencheck"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T15:27:00",
+  "eingabe": "sprache",
+  "gesagt": "Ich seh da sehr stark Ich glaube, der atmet noch Level dann die Breathing Rate Atemfrequenz sagen wir mal so 15 Jaa",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "gehfaehig": false,
+   "atemfrequenz": 15
+  },
+  "rueckfrage": "Noch kurz: Starke Blutung? Puls am Handgelenk tastbar? Befolgt sie Aufforderungen (Hand drücken)?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "kritische_blutung: gegencheck"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T15:27:29",
+  "eingabe": "sprache",
+  "gesagt": "Cool.",
+  "sprache": "en",
+  "befunde": {
+   "atmet": true,
+   "gehfaehig": false,
+   "atemfrequenz": 15
+  },
+  "rueckfrage": "Quickly: Wrist pulse palpable? Follows commands (squeeze hand)?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T15:58:34",
+  "eingabe": "sprache",
+  "gesagt": "What is that? I don't know I don't know",
+  "sprache": "en",
+  "befunde": {},
+  "rueckfrage": "Quickly: Can they walk? Breaths per minute? Breathing?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T15:58:44",
+  "eingabe": "sprache",
+  "gesagt": "Das geht, jetzt hat er gerade geahnt, doch der hat mich, dem geht es nicht so gut und der blutet ziemlich, aber er atmet noch, ich glaube, der hat so eine Atemfrequenz von 17.",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "atemfrequenz": 17,
+   "kritische_blutung": true
+  },
+  "rueckfrage": "Kann die Person selbst gehen?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "gehfaehig: gegencheck"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T15:59:48",
+  "eingabe": "text",
+  "gesagt": null,
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "atemfrequenz": 17,
+   "kritische_blutung": true
+  },
+  "rueckfrage": "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T16:00:52",
+  "eingabe": "text",
+  "gesagt": null,
+  "sprache": "en",
+  "befunde": {},
+  "rueckfrage": "Quickly: Can they walk? Breaths per minute? Breathing?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T16:01:11",
+  "eingabe": "sprache",
+  "gesagt": "Thank you.",
+  "sprache": "en",
+  "befunde": {},
+  "rueckfrage": "Quickly: Can they walk? Breaths per minute? Breathing?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T16:47:09",
+  "eingabe": "sprache",
+  "gesagt": "stark und eratmend.",
+  "sprache": "de",
+  "befunde": {
+   "kritische_blutung": true
+  },
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Atmet sie?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T16:47:45",
+  "eingabe": "text",
+  "gesagt": null,
+  "sprache": "de",
+  "befunde": {
+   "kritische_blutung": true
+  },
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Atmet sie?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T17:30:56",
+  "eingabe": "text",
+  "gesagt": "Am Sichtungseingang des humanitären Feldkrankenhauses wird beim Einsatz anlässlich eines Massenanfalls von Verletzten nach einem Zusammenstoß mehrerer Fahrzeuge bei der Erstbeurteilung dokumentiert: 31-jährige Frau; Befund: Bewusstlose Person ohne Spontanatmung. Nicht gehfähig. Keine kritische äußere Blutung. Keine Spontanatmung. Kein inhalationsbedingter Stridor; Puls nicht beurteilt; kann auf Aufforderung keinen Arm heben.",
+  "sprache": "de",
+  "befunde": {
+   "atmet": false,
+   "befolgt": false,
+   "gehfaehig": false,
+   "kritische_blutung": false
+  },
+  "rueckfrage": null,
+  "kategorie": "schwarz",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T17:32:52",
+  "eingabe": "sprache",
+  "gesagt": "Can I say something? Yeah So the patient can walk, arm is bleeding severely, arm doesn't breathe, rest is fine",
+  "sprache": "en",
+  "befunde": {
+   "kritische_blutung": true
+  },
+  "rueckfrage": "Quickly: Can they walk? Breathing?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "atmet: gegencheck",
+   "gehfaehig: konsistenz"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T17:33:33",
+  "eingabe": "sprache",
+  "gesagt": "yes, as I said, they can walk, and yes, obviously, they are breathing.",
+  "sprache": "en",
+  "befunde": {
+   "atmet": true,
+   "gehfaehig": true,
+   "kritische_blutung": true
+  },
+  "rueckfrage": null,
+  "kategorie": "gruen",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T17:34:11",
+  "eingabe": "text",
+  "gesagt": "Patient 01: Männlich, ca. 35 Jahre, kommt mir im Flur hustend und rußverschmiert entgegen. Klagt über Kratzen im Hals und leichte Schnittwunden am Unterarm durch Glas, läuft aber selbstständig Richtung Ausgang.",
+  "sprache": "de",
+  "befunde": {
+   "gehfaehig": true
+  },
+  "rueckfrage": null,
+  "kategorie": "gruen",
+  "nicht_uebernommen": [
+   "atmet: kurzantwort",
+   "kritische_blutung: gegencheck"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T17:34:55",
+  "eingabe": "text",
+  "gesagt": "Patient 02: Weiblich, ca. 50 Jahre, liegt unter einer umgestürzten Deckenplatte eingeklemmt, Beine nicht sichtbar. Reagiert auf Ansprache mit Stöhnen, drückt auf Aufforderung meine Hand, Radialispuls kräftig und rhythmisch, Atmung ruhig bei ca. 18/min.\r\nPatient",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "befolgt": true,
+   "atemfrequenz": 18,
+   "radialispuls": true
+  },
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Starke Blutung?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T17:47:13",
+  "eingabe": "text",
+  "gesagt": "sie liegt unter einer deckenplatte, blutet aus Bauch",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "befolgt": true,
+   "atemfrequenz": 18,
+   "radialispuls": true,
+   "kritische_blutung": true
+  },
+  "rueckfrage": "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "gehfaehig: gegencheck"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T17:47:30",
+  "eingabe": "text",
+  "gesagt": "nein",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "befolgt": true,
+   "gehfaehig": false,
+   "atemfrequenz": 18,
+   "radialispuls": true,
+   "kritische_blutung": true
+  },
+  "rueckfrage": null,
+  "kategorie": "rot",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T17:56:16",
+  "eingabe": "text",
+  "gesagt": "Patient 03: Männlich, ca. 25 Jahre, liegt auf dem Bauch in einer großen Blutlache, aus dem rechten Oberschenkel spritzt hellrotes Blut. Ist kaltschweißig, blass, stammelt nur noch unverständliche Laute, Radialispuls nicht tastbar.",
+  "sprache": "de",
+  "befunde": {
+   "radialispuls": false,
+   "kritische_blutung": true
+  },
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Atmet sie?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "gehfaehig: beleg"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T17:59:28",
+  "eingabe": "text",
+  "gesagt": "kann nicht gehen, nein",
+  "sprache": "de",
+  "befunde": {
+   "atmet": false,
+   "gehfaehig": false,
+   "radialispuls": false,
+   "kritische_blutung": true
+  },
+  "rueckfrage": null,
+  "kategorie": "rot",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:00:06",
+  "eingabe": "text",
+  "gesagt": "Patient 04: Kleinkind, ca. 4 Jahre, sitzt weinend neben einer zerstörten Rolltreppe, keine sichtbaren äußeren Verletzungen. Reagiert nicht auf meine Aufforderung aufzustehen, klammert sich an seinen Teddy und wimmert ununterbrochen.",
+  "sprache": "de",
+  "befunde": {
+   "befolgt": false,
+   "kritische_blutung": false
+  },
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Atmet sie? Atemfrequenz pro Minute?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "gehfaehig: gegencheck"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T18:05:34",
+  "eingabe": "text",
+  "gesagt": "kann gehen, ja, 18",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "befolgt": false,
+   "gehfaehig": true,
+   "atemfrequenz": 18,
+   "kritische_blutung": false
+  },
+  "rueckfrage": null,
+  "kategorie": "gruen",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:07:27",
+  "eingabe": "text",
+  "gesagt": "Patient 05: Weiblich, ca. 70 Jahre, liegt reglos auf dem Rücken. Nach Überstrecken des Kopfes und Freimachen der Atemwege keinerlei Atembewegungen oder Atemgeräusche feststellbar.",
+  "sprache": "de",
+  "befunde": {
+   "atmet": false,
+   "gehfaehig": false
+  },
+  "rueckfrage": "Gibt es eine starke, lebensbedrohliche Blutung?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:08:15",
+  "eingabe": "text",
+  "gesagt": "nein",
+  "sprache": "de",
+  "befunde": {
+   "atmet": false,
+   "gehfaehig": false,
+   "kritische_blutung": false
+  },
+  "rueckfrage": null,
+  "kategorie": "schwarz",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:09:03",
+  "eingabe": "text",
+  "gesagt": "Patient 06: Männlich, ca. 40 Jahre, sitzt an eine Säule gelehnt, hält sich den rechten Brustkorb und ringt massiv nach Luft. Atemfrequenz deutlich über 35/min, Lippen leicht bläulich, gestaute Halsvenen.",
+  "sprache": "de",
+  "befunde": {},
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "atemfrequenz: beleg",
+   "gehfaehig: gegencheck",
+   "atmet: gegencheck"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T18:11:54",
+  "eingabe": "sprache",
+  "gesagt": "I just get so",
+  "sprache": "en",
+  "befunde": {},
+  "rueckfrage": "Quickly: Can they walk? Breaths per minute? Breathing?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:12:47",
+  "eingabe": "text",
+  "gesagt": "lauft nicht, Atemfrequenz deutlich über 35/min",
+  "sprache": "de",
+  "befunde": {
+   "gehfaehig": false
+  },
+  "rueckfrage": "Noch kurz: Atemfrequenz pro Minute? Atmet sie? Starke Blutung?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "atemfrequenz: beleg"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T18:13:18",
+  "eingabe": "sprache",
+  "gesagt": "Oh my god",
+  "sprache": "en",
+  "befunde": {},
+  "rueckfrage": "Quickly: Can they walk? Breaths per minute? Breathing?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:13:28",
+  "eingabe": "text",
+  "gesagt": "Atemfrequenz deutlich über 35/min, atmet, keine Blutung",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "gehfaehig": false,
+   "kritische_blutung": false
+  },
+  "rueckfrage": "Noch kurz: Puls am Handgelenk tastbar? Befolgt sie Aufforderungen (Hand drücken)?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "atemfrequenz: beleg"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T18:14:10",
+  "eingabe": "sprache",
+  "gesagt": "The person can walk and breathe 37 times per minute. I see a lot of blood.",
+  "sprache": "en",
+  "befunde": {
+   "atmet": true,
+   "gehfaehig": true,
+   "atemfrequenz": 37,
+   "kritische_blutung": true
+  },
+  "rueckfrage": null,
+  "kategorie": "gruen",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:15:40",
+  "eingabe": "text",
+  "gesagt": "nein",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "befolgt": false,
+   "gehfaehig": false,
+   "radialispuls": false,
+   "kritische_blutung": false
+  },
+  "rueckfrage": null,
+  "kategorie": "rot",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:15:50",
+  "eingabe": "sprache",
+  "gesagt": "The patient is laying on the ground, is bleeding heavily out of his head and is breathing heavily.",
+  "sprache": "en",
+  "befunde": {
+   "atmet": true,
+   "gehfaehig": false,
+   "kritische_blutung": true
+  },
+  "rueckfrage": null,
+  "kategorie": "rot",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:16:54",
+  "eingabe": "sprache",
+  "gesagt": "Patient kann selbstständig gehen, steht aber unter Schock, blutet aus dem Arm.",
+  "sprache": "de",
+  "befunde": {
+   "gehfaehig": true
+  },
+  "rueckfrage": null,
+  "kategorie": "gruen",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:17:50",
+  "eingabe": "sprache",
+  "gesagt": "Patient sitzt auf dem Boden, hält sich den Kopf, hat Schmerzen und atmet schwer",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "gehfaehig": false
+  },
+  "rueckfrage": "Noch kurz: Atemfrequenz pro Minute? Starke Blutung? Puls am Handgelenk tastbar?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:18:35",
+  "eingabe": "sprache",
+  "gesagt": "Der Patient hat sieben Schläge pro Minute, keine starke Blutung und ich kann den Puls am Handgelenk ertasten",
+  "sprache": "de",
+  "befunde": {
+   "atmet": true,
+   "gehfaehig": false,
+   "atemfrequenz": 7,
+   "radialispuls": true,
+   "kritische_blutung": false
+  },
+  "rueckfrage": null,
+  "kategorie": "rot",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:18:41",
+  "eingabe": "text",
+  "gesagt": "Patient 07: Weiblich, ca. 28 Jahre, humpelt gestützt auf eine Freundin aus dem Gefahrenbereich. Hat eine stark schmerzende Sprunggelenksverletzung und Schürfwunden im Gesicht, ist aber voll orientiert und gehend.",
+  "sprache": "de",
+  "befunde": {},
+  "rueckfrage": "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "gehfaehig: gegencheck",
+   "kritische_blutung: gegencheck",
+   "befolgt: gegencheck"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T18:20:04",
+  "eingabe": "sprache",
+  "gesagt": "Pacjent trzyma się za głowę, siedzi i widzę, że ma mocną ramię na głowie, która krwawi mocno.",
+  "sprache": "pl",
+  "befunde": {
+   "kritische_blutung": true
+  },
+  "rueckfrage": "Jeszcze szybko: Może sama chodzić? Oddycha?",
+  "kategorie": null,
+  "nicht_uebernommen": [
+   "gehfaehig: kurzantwort"
+  ]
+ },
+ {
+  "zeit_utc": "2026-12-13T18:20:54",
+  "eingabe": "sprache",
+  "gesagt": "Tak, oddycha, ma 37 bits na minutę i potrafi też samo chodzić.",
+  "sprache": "pl",
+  "befunde": {
+   "atmet": true,
+   "gehfaehig": true,
+   "atemfrequenz": 37,
+   "kritische_blutung": true
+  },
+  "rueckfrage": null,
+  "kategorie": "gruen",
+  "nicht_uebernommen": []
+ },
+ {
+  "zeit_utc": "2026-12-13T18:35:18",
+  "eingabe": "sprache",
+  "gesagt": "감사합니다.",
+  "sprache": "ko",
+  "befunde": {},
+  "rueckfrage": "스스로 걸을 수 있나요? 분당 호흡수? 숨 쉬나요?",
+  "kategorie": null,
+  "nicht_uebernommen": []
+ }
+]

@@ -1,0 +1,37 @@
+{
+  "name": "mSTaRT (Vorsichtung, vereinfachte Arbeitsfassung)",
+  "version": "0.1.0",
+  "hinweis": "Arbeitsfassung für den Prototyp. VOR jedem echten Einsatz mit der offiziellen mSTaRT-Vorlage (Kanz et al.) bzw. dem regionalen Algorithmus abgleichen.",
+  "kategorien": {
+    "rot":     {"label": "SK I – sofort",       "farbe": "#d32f2f"},
+    "gelb":    {"label": "SK II – dringend",    "farbe": "#f9a825"},
+    "gruen":   {"label": "SK III – nicht dringend", "farbe": "#2e7d32"},
+    "schwarz": {"label": "ohne Lebenszeichen",  "farbe": "#212121"}
+  },
+  "schwere": ["gruen", "gelb", "rot", "schwarz"],
+  "felder": {
+    "kritische_blutung": {"typ": "bool", "frage": "Gibt es eine starke, lebensbedrohliche Blutung?", "senkt_dringlichkeit_wenn": false},
+    "gehfaehig":         {"typ": "bool", "frage": "Kann die Person selbstständig gehen?",          "senkt_dringlichkeit_wenn": true},
+    "atmet":             {"typ": "bool", "frage": "Atmet die Person – nach Freimachen der Atemwege?", "senkt_dringlichkeit_wenn": true},
+    "atemfrequenz":      {"typ": "int",  "frage": "Wie hoch ist die Atemfrequenz pro Minute?", "min": 0, "max": 80},
+    "radialispuls":      {"typ": "bool", "frage": "Ist der Radialispuls tastbar?",               "senkt_dringlichkeit_wenn": true},
+    "rekap_sek":         {"typ": "float","frage": "Wie lange dauert die Rekapillarisierung in Sekunden?", "min": 0, "max": 10},
+    "befolgt":           {"typ": "bool", "frage": "Befolgt die Person einfache Aufforderungen?",  "senkt_dringlichkeit_wenn": true}
+  },
+  "baum": [
+    {"id": "gehen",    "feld": "gehfaehig",         "wenn": true,  "dann": "gruen", "grund": "gehfähig"},
+    {"id": "blutung",  "feld": "kritische_blutung", "wenn": true,  "dann": "rot",   "grund": "kritische Blutung"},
+    {"id": "atmung",   "feld": "atmet",             "wenn": false, "dann": "schwarz","grund": "keine Atmung nach Freimachen der Atemwege"},
+    {"id": "af",       "feld": "atemfrequenz",      "groesser": 30, "dann": "rot",  "grund": "AF > 30/min"},
+    {"id": "kreislauf","feld": "kreislauf",         "wenn": false, "dann": "rot",   "grund": "kein Radialispuls bzw. Rekap > 2 s"},
+    {"id": "neuro",    "feld": "befolgt",           "wenn": false, "dann": "rot",   "grund": "befolgt keine Aufforderungen"},
+    {"id": "rest",     "sonst": "gelb", "grund": "nicht gehfähig, Vitalzeichen ohne Rot-Kriterium"}
+  ],
+  "abgeleitet": {
+    "kreislauf": "radialispuls == true UND (rekap_sek unbekannt ODER rekap_sek <= 2); falsch wenn radialispuls == false ODER rekap_sek > 2"
+  },
+  "warnwoerter": {
+    "rot": ["schnappatmung", "spritzt", "spritzend", "pulsierend", "bewusstlos", "nicht ansprechbar", "kein puls", "zyanot", "blau angelaufen", "röchelt", "massive blutung", "amputation"],
+    "schwarz": ["keine atmung", "atmet nicht", "leblos"]
+  }
+}

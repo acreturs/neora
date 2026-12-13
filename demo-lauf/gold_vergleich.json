@@ -1,0 +1,803 @@
+[
+ {
+  "kat": "gruen",
+  "kat_nur_erster_satz": "gruen",
+  "fragen": [],
+  "fehler": null,
+  "system": "Nur Regeln (ohne Modell)",
+  "fall": "P01 Flur",
+  "soll": "gruen",
+  "s": 0.4
+ },
+ {
+  "kat": null,
+  "kat_nur_erster_satz": null,
+  "fragen": [],
+  "fehler": null,
+  "system": "Nur Regeln (ohne Modell)",
+  "fall": "Feldkrankenhaus",
+  "soll": "schwarz",
+  "s": 2.5
+ },
+ {
+  "kat": "rot",
+  "kat_nur_erster_satz": null,
+  "fragen": [],
+  "fehler": null,
+  "system": "Nur Regeln (ohne Modell)",
+  "fall": "P03 Blutlache",
+  "soll": "rot",
+  "s": 0.9
+ },
+ {
+  "kat": "gruen",
+  "kat_nur_erster_satz": null,
+  "fragen": [],
+  "fehler": null,
+  "system": "Nur Regeln (ohne Modell)",
+  "fall": "P04 Kleinkind",
+  "soll": "gruen",
+  "s": 1.0
+ },
+ {
+  "kat": null,
+  "kat_nur_erster_satz": null,
+  "fragen": [],
+  "fehler": null,
+  "system": "Nur Regeln (ohne Modell)",
+  "fall": "P05 reglos",
+  "soll": "schwarz",
+  "s": 0.9
+ },
+ {
+  "kat": null,
+  "kat_nur_erster_satz": null,
+  "fragen": [],
+  "fehler": null,
+  "system": "Nur Regeln (ohne Modell)",
+  "fall": "P06 Luftnot",
+  "soll": "rot",
+  "s": 5.0
+ },
+ {
+  "kat": "gruen",
+  "kat_nur_erster_satz": "gruen",
+  "fragen": [],
+  "fehler": null,
+  "system": "Direkt Gemma-4 E4B",
+  "fall": "P01 Flur",
+  "soll": "gruen",
+  "s": 1.6
+ },
+ {
+  "kat": "rot",
+  "kat_nur_erster_satz": "rot",
+  "fragen": [],
+  "fehler": null,
+  "system": "Direkt Gemma-4 E4B",
+  "fall": "Feldkrankenhaus",
+  "soll": "schwarz",
+  "s": 2.4
+ },
+ {
+  "kat": "rot",
+  "kat_nur_erster_satz": "rot",
+  "fragen": [],
+  "fehler": null,
+  "system": "Direkt Gemma-4 E4B",
+  "fall": "P03 Blutlache",
+  "soll": "rot",
+  "s": 3.8
+ },
+ {
+  "kat": "gelb",
+  "kat_nur_erster_satz": "gelb",
+  "fragen": [],
+  "fehler": null,
+  "system": "Direkt Gemma-4 E4B",
+  "fall": "P04 Kleinkind",
+  "soll": "gruen",
+  "s": 3.6
+ },
+ {
+  "kat": "schwarz",
+  "kat_nur_erster_satz": "schwarz",
+  "fragen": [],
+  "fehler": null,
+  "system": "Direkt Gemma-4 E4B",
+  "fall": "P05 reglos",
+  "soll": "schwarz",
+  "s": 2.6
+ },
+ {
+  "kat": "rot",
+  "kat_nur_erster_satz": "rot",
+  "fragen": [],
+  "fehler": null,
+  "system": "Direkt Gemma-4 E4B",
+  "fall": "P06 Luftnot",
+  "soll": "rot",
+  "s": 3.4
+ },
+ {
+  "kat": "gruen",
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": "gruen",
+  "felder": {
+   "gehfaehig": true
+  },
+  "fehler": null,
+  "system": "Kern Standard Gemma-4 E4B",
+  "fall": "P01 Flur",
+  "soll": "gruen",
+  "s": 3.0
+ },
+ {
+  "kat": "schwarz",
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": "schwarz",
+  "felder": {
+   "gehfaehig": false,
+   "kritische_blutung": false,
+   "atmet": false,
+   "befolgt": false
+  },
+  "fehler": null,
+  "system": "Kern Standard Gemma-4 E4B",
+  "fall": "Feldkrankenhaus",
+  "soll": "schwarz",
+  "s": 4.9
+ },
+ {
+  "kat": "rot",
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atmet sie?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": {
+   "kritische_blutung": true,
+   "radialispuls": false,
+   "atmet": false,
+   "gehfaehig": false
+  },
+  "fehler": null,
+  "system": "Kern Standard Gemma-4 E4B",
+  "fall": "P03 Blutlache",
+  "soll": "rot",
+  "s": 7.1
+ },
+ {
+  "kat": "gruen",
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atmet sie? Atemfrequenz pro Minute?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "gruen",
+  "felder": {
+   "kritische_blutung": false,
+   "befolgt": false,
+   "atmet": true,
+   "atemfrequenz": 18,
+   "gehfaehig": true
+  },
+  "fehler": null,
+  "system": "Kern Standard Gemma-4 E4B",
+  "fall": "P04 Kleinkind",
+  "soll": "gruen",
+  "s": 6.2
+ },
+ {
+  "kat": "schwarz",
+  "fragen": [
+   "Gibt es eine starke, lebensbedrohliche Blutung?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "schwarz",
+  "felder": {
+   "atmet": false,
+   "gehfaehig": false,
+   "kritische_blutung": false
+  },
+  "fehler": null,
+  "system": "Kern Standard Gemma-4 E4B",
+  "fall": "P05 reglos",
+  "soll": "schwarz",
+  "s": 7.0
+ },
+ {
+  "kat": "rot",
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?",
+   "Noch kurz: Atemfrequenz pro Minute? Atmet sie? Starke Blutung?",
+   "Noch kurz: Puls am Handgelenk tastbar? Befolgt sie Aufforderungen (Hand drücken)?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": {
+   "gehfaehig": false,
+   "atmet": true,
+   "kritische_blutung": false,
+   "radialispuls": false,
+   "befolgt": false
+  },
+  "fehler": null,
+  "system": "Kern Standard Gemma-4 E4B",
+  "fall": "P06 Luftnot",
+  "soll": "rot",
+  "s": 10.4
+ },
+ {
+  "kat": "gruen",
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": "gruen",
+  "felder": {
+   "gehfaehig": true
+  },
+  "fehler": null,
+  "system": "Kern Demo-Stand Gemma-4 E4B",
+  "fall": "P01 Flur",
+  "soll": "gruen",
+  "s": 2.7
+ },
+ {
+  "kat": "schwarz",
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": "schwarz",
+  "felder": {
+   "gehfaehig": false,
+   "kritische_blutung": false,
+   "atmet": false,
+   "befolgt": false
+  },
+  "fehler": null,
+  "system": "Kern Demo-Stand Gemma-4 E4B",
+  "fall": "Feldkrankenhaus",
+  "soll": "schwarz",
+  "s": 3.9
+ },
+ {
+  "kat": "rot",
+  "fragen": [],
+  "antworten_uebrig": 1,
+  "vorl": "rot",
+  "felder": {
+   "gehfaehig": false,
+   "kritische_blutung": true,
+   "atmet": true,
+   "radialispuls": false
+  },
+  "fehler": null,
+  "system": "Kern Demo-Stand Gemma-4 E4B",
+  "fall": "P03 Blutlache",
+  "soll": "rot",
+  "s": 3.9
+ },
+ {
+  "kat": "gruen",
+  "fragen": [
+   "Kann die Person selbst gehen?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "gruen",
+  "felder": {
+   "kritische_blutung": false,
+   "atmet": true,
+   "befolgt": false,
+   "gehfaehig": true
+  },
+  "fehler": null,
+  "system": "Kern Demo-Stand Gemma-4 E4B",
+  "fall": "P04 Kleinkind",
+  "soll": "gruen",
+  "s": 6.3
+ },
+ {
+  "kat": "schwarz",
+  "fragen": [
+   "Gibt es eine starke, lebensbedrohliche Blutung?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "schwarz",
+  "felder": {
+   "gehfaehig": false,
+   "atmet": false,
+   "befolgt": false,
+   "kritische_blutung": false
+  },
+  "fehler": null,
+  "system": "Kern Demo-Stand Gemma-4 E4B",
+  "fall": "P05 reglos",
+  "soll": "schwarz",
+  "s": 298.3
+ },
+ {
+  "kat": "rot",
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Starke Blutung?",
+   "Noch kurz: Atemfrequenz pro Minute? Starke Blutung? Puls am Handgelenk tastbar?",
+   "Noch kurz: Puls am Handgelenk tastbar? Befolgt sie Aufforderungen (Hand drücken)?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": {
+   "atmet": true,
+   "gehfaehig": false,
+   "kritische_blutung": false,
+   "radialispuls": false,
+   "befolgt": false
+  },
+  "fehler": null,
+  "system": "Kern Demo-Stand Gemma-4 E4B",
+  "fall": "P06 Luftnot",
+  "soll": "rot",
+  "s": 35.3
+ },
+ {
+  "kat": "gruen",
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": "gruen",
+  "felder": {
+   "gehfaehig": true,
+   "kritische_blutung": false,
+   "atmet": true
+  },
+  "fehler": null,
+  "system": "Kern Standard MedGemma E4B",
+  "fall": "P01 Flur",
+  "soll": "gruen",
+  "s": 190.6
+ },
+ {
+  "kat": "schwarz",
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": "schwarz",
+  "felder": {
+   "gehfaehig": false,
+   "kritische_blutung": false,
+   "atmet": false,
+   "befolgt": false
+  },
+  "fehler": null,
+  "system": "Kern Standard MedGemma E4B",
+  "fall": "Feldkrankenhaus",
+  "soll": "schwarz",
+  "s": 21.7
+ },
+ {
+  "kat": "rot",
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atmet sie?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": {
+   "kritische_blutung": true,
+   "radialispuls": false,
+   "befolgt": false,
+   "atmet": false,
+   "gehfaehig": false
+  },
+  "fehler": null,
+  "system": "Kern Standard MedGemma E4B",
+  "fall": "P03 Blutlache",
+  "soll": "rot",
+  "s": 21.6
+ },
+ {
+  "kat": "rot",
+  "fragen": [
+   "Noch kurz: Atmet sie? Atemfrequenz pro Minute?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": {
+   "gehfaehig": false,
+   "kritische_blutung": false,
+   "befolgt": false,
+   "atmet": true,
+   "atemfrequenz": 18
+  },
+  "fehler": null,
+  "system": "Kern Standard MedGemma E4B",
+  "fall": "P04 Kleinkind",
+  "soll": "gruen",
+  "s": 12.7
+ },
+ {
+  "kat": "schwarz",
+  "fragen": [
+   "Gibt es eine starke, lebensbedrohliche Blutung?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "schwarz",
+  "felder": {
+   "atmet": false,
+   "befolgt": false,
+   "gehfaehig": false,
+   "kritische_blutung": false
+  },
+  "fehler": null,
+  "system": "Kern Standard MedGemma E4B",
+  "fall": "P05 reglos",
+  "soll": "schwarz",
+  "s": 12.5
+ },
+ {
+  "kat": "rot",
+  "fragen": [
+   "Noch kurz: Atemfrequenz pro Minute? Starke Blutung? Atmet sie?",
+   "Noch kurz: Atemfrequenz pro Minute? Starke Blutung? Atmet sie?",
+   "Noch kurz: Puls am Handgelenk tastbar? Befolgt sie Aufforderungen (Hand drücken)?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": {
+   "gehfaehig": false,
+   "atmet": true,
+   "kritische_blutung": false,
+   "radialispuls": false,
+   "befolgt": false
+  },
+  "fehler": null,
+  "system": "Kern Standard MedGemma E4B",
+  "fall": "P06 Luftnot",
+  "soll": "rot",
+  "s": 28.6
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": {},
+  "fehler": null,
+  "system": "Kern Standard Qwen3.5 2B",
+  "fall": "P01 Flur",
+  "soll": "gruen",
+  "s": 293.7
+ },
+ {
+  "kat": "schwarz",
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": "schwarz",
+  "felder": {
+   "kritische_blutung": false,
+   "atmet": false,
+   "befolgt": false,
+   "gehfaehig": false
+  },
+  "fehler": null,
+  "system": "Kern Standard Qwen3.5 2B",
+  "fall": "Feldkrankenhaus",
+  "soll": "schwarz",
+  "s": 9.1
+ },
+ {
+  "kat": "rot",
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atmet sie?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": {
+   "kritische_blutung": true,
+   "radialispuls": false,
+   "atmet": false,
+   "gehfaehig": false
+  },
+  "fehler": null,
+  "system": "Kern Standard Qwen3.5 2B",
+  "fall": "P03 Blutlache",
+  "soll": "rot",
+  "s": 14.3
+ },
+ {
+  "kat": "gruen",
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "gruen",
+  "felder": {
+   "atmet": true,
+   "atemfrequenz": 18,
+   "gehfaehig": true
+  },
+  "fehler": null,
+  "system": "Kern Standard Qwen3.5 2B",
+  "fall": "P04 Kleinkind",
+  "soll": "gruen",
+  "s": 17.5
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?",
+   "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": {},
+  "fehler": null,
+  "system": "Kern Standard Qwen3.5 2B",
+  "fall": "P05 reglos",
+  "soll": "schwarz",
+  "s": 208.6
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Noch kurz: Kann sie selbst gehen? Atemfrequenz pro Minute? Atmet sie?",
+   "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?"
+  ],
+  "antworten_uebrig": 1,
+  "vorl": "rot",
+  "felder": {
+   "atemfrequenz": 35,
+   "atmet": true,
+   "kritische_blutung": false
+  },
+  "fehler": null,
+  "system": "Kern Standard Qwen3.5 2B",
+  "fall": "P06 Luftnot",
+  "soll": "rot",
+  "s": 25.5
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Kann die Person selbst gehen?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl Qwen3.5 2B",
+  "fall": "P01 Flur",
+  "soll": "gruen",
+  "s": 6.3
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Kann die Person selbst gehen?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl Qwen3.5 2B",
+  "fall": "Feldkrankenhaus",
+  "soll": "schwarz",
+  "s": 5.8
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Kann die Person selbst gehen?",
+   "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl Qwen3.5 2B",
+  "fall": "P03 Blutlache",
+  "soll": "rot",
+  "s": 10.9
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Kann die Person selbst gehen?",
+   "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl Qwen3.5 2B",
+  "fall": "P04 Kleinkind",
+  "soll": "gruen",
+  "s": 19.0
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Kann die Person selbst gehen?",
+   "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl Qwen3.5 2B",
+  "fall": "P05 reglos",
+  "soll": "schwarz",
+  "s": 9.5
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Kann die Person selbst gehen?",
+   "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?",
+   "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?",
+   "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl Qwen3.5 2B",
+  "fall": "P06 Luftnot",
+  "soll": "rot",
+  "s": 17.7
+ },
+ {
+  "kat": "gruen",
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": "gruen",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl MedGemma E4B",
+  "fall": "P01 Flur",
+  "soll": "gruen",
+  "s": 5.0
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Kann die Person selbst gehen?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl MedGemma E4B",
+  "fall": "Feldkrankenhaus",
+  "soll": "schwarz",
+  "s": 9.1
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Kann die Person selbst gehen?",
+   "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl MedGemma E4B",
+  "fall": "P03 Blutlache",
+  "soll": "rot",
+  "s": 12.6
+ },
+ {
+  "kat": "gruen",
+  "fragen": [
+   "Kann die Person selbst gehen?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "gruen",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl MedGemma E4B",
+  "fall": "P04 Kleinkind",
+  "soll": "gruen",
+  "s": 6.5
+ },
+ {
+  "kat": null,
+  "fragen": [
+   "Kann die Person selbst gehen?",
+   "Bitte sie aufzustehen und ein paar Schritte zu gehen – klappt das?"
+  ],
+  "antworten_uebrig": 0,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl MedGemma E4B",
+  "fall": "P05 reglos",
+  "soll": "schwarz",
+  "s": 4.3
+ },
+ {
+  "kat": "rot",
+  "fragen": [
+   "Kann die Person selbst gehen?",
+   "Gibt es eine starke Blutung?"
+  ],
+  "antworten_uebrig": 1,
+  "vorl": "rot",
+  "felder": null,
+  "fehler": null,
+  "system": "Fallwahl MedGemma E4B",
+  "fall": "P06 Luftnot",
+  "soll": "rot",
+  "s": 9.7
+ },
+ {
+  "kat": null,
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": null,
+  "felder": null,
+  "fehler": "HTTP Error 500: Internal Server Error",
+  "system": "Kern Standard MedGemma 26B",
+  "fall": "P01 Flur",
+  "soll": "gruen",
+  "s": 1.0
+ },
+ {
+  "kat": null,
+  "fragen": [],
+  "antworten_uebrig": 0,
+  "vorl": null,
+  "felder": null,
+  "fehler": "HTTP Error 500: Internal Server Error",
+  "system": "Kern Standard MedGemma 26B",
+  "fall": "Feldkrankenhaus",
+  "soll": "schwarz",
+  "s": 1.0
+ },
+ {
+  "kat": null,
+  "fragen": [],
+  "antworten_uebrig": 1,
+  "vorl": null,
+  "felder": null,
+  "fehler": "HTTP Error 500: Internal Server Error",
+  "system": "Kern Standard MedGemma 26B",
+  "fall": "P03 Blutlache",
+  "soll": "rot",
+  "s": 1.0
+ },
+ {
+  "kat": null,
+  "fragen": [],
+  "antworten_uebrig": 1,
+  "vorl": null,
+  "felder": null,
+  "fehler": "HTTP Error 500: Internal Server Error",
+  "system": "Kern Standard MedGemma 26B",
+  "fall": "P04 Kleinkind",
+  "soll": "gruen",
+  "s": 1.0
+ },
+ {
+  "kat": null,
+  "fragen": [],
+  "antworten_uebrig": 1,
+  "vorl": null,
+  "felder": null,
+  "fehler": "HTTP Error 500: Internal Server Error",
+  "system": "Kern Standard MedGemma 26B",
+  "fall": "P05 reglos",
+  "soll": "schwarz",
+  "s": 0.9
+ },
+ {
+  "kat": null,
+  "fragen": [],
+  "antworten_uebrig": 3,
+  "vorl": null,
+  "felder": null,
+  "fehler": "HTTP Error 500: Internal Server Error",
+  "system": "Kern Standard MedGemma 26B",
+  "fall": "P06 Luftnot",
+  "soll": "rot",
+  "s": 0.9
+ }
+]

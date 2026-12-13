@@ -1,0 +1,1 @@
+{"pipeline": "kern", "model": "google/gemma-4-E4B-it", "params": {"temperature": 0, "max_tokens": 600, "rot_kurz": false, "polaritaet": false, "verifiziere": true, "politik": "wert", "fragekontext": true, "sammel_k": 3, "verify_alarm": true, "zahl_fix": true, "geh_konsistenz": true, "puls_streng": true}, "dialog": "erster_satz", "max_runden": 6, "sim_model": "medgemma-e4b"}

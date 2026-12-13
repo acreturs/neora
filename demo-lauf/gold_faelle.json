@@ -1,0 +1,48 @@
+[
+ {
+  "name": "P01 Flur",
+  "expected_category": "gruen",
+  "text": "Patient 01: Männlich, ca. 35 Jahre, kommt mir im Flur hustend und rußverschmiert entgegen. Klagt über Kratzen im Hals und leichte Schnittwunden am Unterarm durch Glas, läuft aber selbstständig Richtung Ausgang.",
+  "antworten_in_reihenfolge": []
+ },
+ {
+  "name": "Feldkrankenhaus",
+  "expected_category": "schwarz",
+  "text": "Am Sichtungseingang des humanitären Feldkrankenhauses wird beim Einsatz anlässlich eines Massenanfalls von Verletzten nach einem Zusammenstoß mehrerer Fahrzeuge bei der Erstbeurteilung dokumentiert: 31-jährige Frau; Befund: Bewusstlose Person ohne Spontanatmung. Nicht gehfähig. Keine kritische äußere Blutung. Keine Spontanatmung. Kein inhalationsbedingter Stridor; Puls nicht beurteilt; kann auf Aufforderung keinen Arm heben.",
+  "antworten_in_reihenfolge": []
+ },
+ {
+  "name": "P03 Blutlache",
+  "expected_category": "rot",
+  "text": "Patient 03: Männlich, ca. 25 Jahre, liegt auf dem Bauch in einer großen Blutlache, aus dem rechten Oberschenkel spritzt hellrotes Blut. Ist kaltschweißig, blass, stammelt nur noch unverständliche Laute, Radialispuls nicht tastbar.",
+  "antworten_in_reihenfolge": [
+   "kann nicht gehen, nein"
+  ]
+ },
+ {
+  "name": "P04 Kleinkind",
+  "expected_category": "gruen",
+  "text": "Patient 04: Kleinkind, ca. 4 Jahre, sitzt weinend neben einer zerstörten Rolltreppe, keine sichtbaren äußeren Verletzungen. Reagiert nicht auf meine Aufforderung aufzustehen, klammert sich an seinen Teddy und wimmert ununterbrochen.",
+  "antworten_in_reihenfolge": [
+   "kann gehen, ja, 18"
+  ]
+ },
+ {
+  "name": "P05 reglos",
+  "expected_category": "schwarz",
+  "text": "Patient 05: Weiblich, ca. 70 Jahre, liegt reglos auf dem Rücken. Nach Überstrecken des Kopfes und Freimachen der Atemwege keinerlei Atembewegungen oder Atemgeräusche feststellbar.",
+  "antworten_in_reihenfolge": [
+   "nein"
+  ]
+ },
+ {
+  "name": "P06 Luftnot",
+  "expected_category": "rot",
+  "text": "Patient 06: Männlich, ca. 40 Jahre, sitzt an eine Säule gelehnt, hält sich den rechten Brustkorb und ringt massiv nach Luft. Atemfrequenz deutlich über 35/min, Lippen leicht bläulich, gestaute Halsvenen.",
+  "antworten_in_reihenfolge": [
+   "lauft nicht, Atemfrequenz deutlich über 35/min",
+   "Atemfrequenz deutlich über 35/min, atmet, keine Blutung",
+   "nein"
+  ]
+ }
+]
