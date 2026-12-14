@@ -1,6 +1,6 @@
 # Neora – offline voice triage
 
-Submission repository for the OneAIM Connect Make-or-hack-athon (Open Track, December 2026).
+Submission repository for the OneAIM Connect Make-or-hack-athon (thats not the one we worked in but that one was very messy -> this repo is a copy only including the stuff actually used -> training, infra, etc. not the webapp we used for testing and other things we tried arround with). But the agent summary script was run on the main repository. 
 
 A first responder at a mass-casualty incident speaks to the phone. Neora writes down the findings, asks only for
 what is still missing, and returns the mSTaRT category (red / yellow / green / black). The language model never
