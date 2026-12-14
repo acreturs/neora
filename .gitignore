@@ -8,5 +8,5 @@ __pycache__/
 *.log
 next-env.d.ts
 tsconfig.tsbuildinfo
-sessions/sessions.zip
-sessions/sessions_geschwaerzt.zip
+sessions/sessions_roh.zip
+.pytest_cache/

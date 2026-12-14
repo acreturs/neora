@@ -38,14 +38,14 @@ const GEFAHREN = [
   { id: "verkehr", name: "Traffic", glyph: "M4 16v-3.5l2-5h12l2 5V16M4 16h16M4 16v2.5M20 16v2.5M7 13h.01M17 13h.01" },
   { id: "wasser", name: "Water", glyph: "M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0" },
 ] as const;
-/** Ersteinschätzung vor der Sichtung (triage-app-ios: Weiche 1 Anschlag/Amok/Gewalt, Weiche 2 CBRN). */
+/** Ersteinschätzung vor der Sichtung (triage-app-ios: Weiche 1 Anschlag/Gewalt, Weiche 2 CBRN). */
 interface Lage { anschlag: Antwort | null; cbrn: Antwort | null; gefahren: string[] }
 const LEERE_LAGE: Lage = { anschlag: null, cbrn: null, gefahren: [] };
 const besonders = (a: Antwort | null) => a === "ja" || a === "unklar";
 const WEICHEN = [
   {
-    feld: "anschlag", frage: "Attack / rampage / violence?", name: "Attack / rampage / violence", infoTitel: "Attack / rampage / violence",
-    zeichen: ["Shots, explosion, perpetrator on site or at large", "Gunshot, stab or blast injuries", "Police report a life-threatening situation"],
+    feld: "anschlag", frage: "Attack / violence?", name: "Attack / violence", infoTitel: "Attack / violence",
+    zeichen: ["Shots, explosion, perpetrator on site", "Gunshot, stab or blast injuries", "Police report a life-threatening situation"],
     massnahmen: ["Do not enter the danger zone", "Triage only after rescue by police", "Have police secure the collection point", "A second attack is possible"],
   },
   {
@@ -420,7 +420,7 @@ function Buehne() {
                   </nav>
                   {lageNamen.length ? (
                     <button type="button" className="nd-banner" aria-expanded={bannerOffen} onClick={() => setBannerOffen(!bannerOffen)}>
-                      <span><small><Warn />Special situation</small><b>{lageNamen.join(" · ")}</b></span>
+                      <span><small><Warn />Special situation</small>{lageNamen.map((n) => <b key={n}>{n}</b>)}</span>
                       <Sym d={bannerOffen ? "M6 14.5l6-6 6 6" : "M6 9.5l6 6 6-6"} dick />
                       {bannerOffen ? (
                         <ul>
@@ -712,7 +712,7 @@ const SYMBOLE: AppSymbol[] = [
   { name: "Camera", bg: "linear-gradient(#b9bcc2,#8b8f96)", glyph: <g {...L}><path d="M4 8.5h3.2L8.7 6.5h6.6l1.5 2H20v9.5H4z" /><circle cx="12" cy="13" r="3.1" /></g> },
   { name: "Notes", bg: "linear-gradient(#ffd84d 0 26%,#fff 26%)", farbe: "#9a9a9e", glyph: <g {...L}><path d="M6.5 11h11M6.5 14.5h11M6.5 18h7" /></g> },
   { name: "Music", bg: "linear-gradient(#ff5a6e,#f0304a)", glyph: <g {...L}><path d="M9.5 17V6.5l8-1.8V15" /><circle cx="7.5" cy="17" r="2" fill="#fff" /><circle cx="15.5" cy="15" r="2" fill="#fff" /></g> },
-  { name: "Settings", bg: "linear-gradient(#a6a9af,#6f737a)", glyph: <g {...L}><circle cx="12" cy="12" r="7" strokeWidth="3.2" strokeDasharray="2.3 2.59" strokeLinecap="butt" /><circle cx="12" cy="12" r="2.6" /></g> },
+  { name: "Settings", bg: "linear-gradient(#a6a9af,#6f737a)", glyph: <path fill="#fff" fillRule="evenodd" d="M19.09 12.37L21.16 13.60L19.61 17.35L17.28 16.75L16.75 17.28L17.35 19.61L13.60 21.16L12.37 19.09L11.63 19.09L10.40 21.16L6.65 19.61L7.25 17.28L6.72 16.75L4.39 17.35L2.84 13.60L4.91 12.37L4.91 11.63L2.84 10.40L4.39 6.65L6.72 7.25L7.25 6.72L6.65 4.39L10.40 2.84L11.63 4.91L12.37 4.91L13.60 2.84L17.35 4.39L16.75 6.72L17.28 7.25L19.61 6.65L21.16 10.40L19.09 11.63ZM15 12a3 3 0 1 0 -6 0a3 3 0 1 0 6 0Z" /> },
 ];
 const DOCK: AppSymbol[] = [
   { name: "Phone", bg: "linear-gradient(#63de75,#2fbf4b)", glyph: <path fill="#fff" d="M7.2 4h2.6l1.4 3.9-1.9 1.4a10.5 10.5 0 0 0 5.4 5.4l1.4-1.9 3.9 1.4v2.6a1.9 1.9 0 0 1-1.9 1.9A13.7 13.7 0 0 1 5.3 5.9 1.9 1.9 0 0 1 7.2 4z" /> },

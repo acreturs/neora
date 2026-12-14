@@ -1,30 +1,47 @@
-# Neora – offline voice triage
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/neora-dark.svg">
+    <img src="assets/neora-light.svg" alt="neora – offline voice triage" width="460">
+  </picture>
+</p>
 
-Submission repository for the OneAIM Connect Make-or-hack-athon (thats not the one we worked in but that one was very messy -> this repo is a copy only including the stuff actually used -> training, infra, etc. not the webapp we used for testing and other things we tried arround with). But the agent summary script was run on the main repository. 
+<p align="center"><b>Voice triage for mass-casualty incidents.</b><br>
+OneAIM Connect Make-or-hack-athon, Open Track, December 2026</p>
 
-A first responder at a mass-casualty incident speaks to the phone. Neora writes down the findings, asks only for
-what is still missing, and returns the mSTaRT category (red / yellow / green / black). The language model never
-decides the category: it only extracts findings with a verbatim quote, the code checks them and applies the protocol.
+> This is not the repository we developed in: that one was very messy. This repository is a copy that contains only
+> what we actually used (core, demo, training, infrastructure), not the web app we used for testing and the other
+> things we tried. The agent session script was run on the main repository.
 
-Everything in this repository runs on your own computer. No cloud account is needed.
+---
 
-## What is in here
+A first responder speaks to the phone. Neora writes down the findings, asks only for what is still missing and
+returns the mSTaRT category (red / yellow / green / black). The language model never decides the category: it only
+extracts findings with a verbatim quote; the code checks them and applies the protocol.
+
+## How it works
+
+```
+microphone ─► Whisper (speech to text) ─► Gemma 4 E4B (findings + quotes) ─► triage core (checks, mSTaRT rules) ─► category or follow-up question
+   demo/            backend/                    Ollama locally  or  Modal              core/ + knowledge/
+```
 
 | Folder | Content |
 |---|---|
-| `demo/` | The demo website (Next.js): the app in an iPhone frame, as shown in the pitch |
-| `backend/` | Local server (FastAPI): speech-to-text with Whisper, then the triage core |
-| `core/` | The triage core (`triage_core`): extraction prompt, quote checks, cross-check, mSTaRT rules, follow-up questions, language layer, unit tests |
-| `knowledge/` | mSTaRT decision tree and case list as JSON |
-| `training/` | Data generation, test sets, the overnight optimisation run and a local evaluation script |
+| `demo/` | Demo website (Next.js): the app in an iPhone frame |
+| `backend/` | Local server (FastAPI): Whisper, then the triage core; calls the language model over an OpenAI-compatible API |
+| `core/` | Triage core: extraction prompt, quote checks, cross-check, mSTaRT rules, follow-up questions, language layer, tests |
+| `knowledge/` | mSTaRT decision tree as JSON |
+| `cloud/` | Optional: the language model on Modal (`modal_llm.py`) |
+| `training/` | Test sets, training data generation, the overnight architecture search and a local evaluation script |
+| `demo-lauf/` | Recorded demo and gold-standard runs with a comparison across models (`Gold-Vergleich.pdf`) |
 | `pitch/` | Slides (`Neora_Pitch.pdf`) and speaker notes |
-| `demo-lauf/` | Recorded demo and gold-standard runs with a comparison across models |
-| `sessions/` | `collect_sessions.py` from the organisers (AI agent sessions, see below) |
+| `sessions/` | AI agent sessions (`sessions.zip`, secrets and embedded images removed) and the organisers' `collect_sessions.py` |
 
-## Run the demo locally
+Requirements: Python 3.10+, Node.js 20+, `ffmpeg`.
 
-Requirements: Python 3.10+, Node.js 20+, `ffmpeg`, and [Ollama](https://ollama.com) for the language model.
-About 10 GB of free disk space for the models. A GPU helps but is not required.
+## Option A: everything local
+
+Needs [Ollama](https://ollama.com/download) and about 10 GB of disk space.
 
 ```bash
 git clone https://github.com/acreturs/neora.git
@@ -32,139 +49,81 @@ cd neora
 ./start.sh
 ```
 
-Then open <http://localhost:3000>. The first start downloads the language model (`gemma4:e4b`, several GB) and,
-on the first recording, the Whisper model.
+Open <http://localhost:3000>. `start.sh` pulls `gemma4:e4b` with Ollama, installs the backend and the website and
+starts both. Whisper (`small` on CPU, `large-v3-turbo` with a GPU) downloads on the first recording.
+After the first run no internet connection is needed.
 
-`start.sh` does four things; you can also do them by hand:
+## Option B: language model on Modal
+
+For computers without a GPU. Website, backend and Whisper stay local; only the language model runs on a
+[Modal](https://modal.com) GPU, which shuts down 2 minutes after the last request.
 
 ```bash
-# 1. language model
-ollama pull gemma4:e4b            # ollama serve must be running
+pip install modal && modal setup
+modal secret create neora-llm LLM_API_KEY=<long-random-string>
+modal deploy cloud/modal_llm.py           # prints https://<workspace>--neora-llm-serve.modal.run
 
-# 2. backend
-cd backend
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/uvicorn server:app --port 8000
-
-# 3. website (second terminal)
-cd demo
-npm install
-npm run dev                       # http://localhost:3000
+LLM_BASE_URL=https://<workspace>--neora-llm-serve.modal.run/v1 \
+LLM_API_KEY=<long-random-string> \
+LLM_MODEL=google/gemma-4-E4B-it \
+./start.sh
 ```
 
-Check that the backend sees the model: <http://localhost:8000/health>.
+The first request after a pause waits 1–3 minutes for the GPU to start. Check the connection at
+<http://localhost:8000/health>.
 
-### Which models, and where they come from
-
-You do not download any model file by hand. Two models are needed and both are fetched automatically on first use.
-
-| Model | Used for | Fetched by | Source | Size | Stored in |
-|---|---|---|---|---|---|
-| Gemma 4 E4B (`gemma4:e4b`) | Reads the findings out of the transcript | `ollama pull gemma4:e4b` (done by `start.sh`) | [ollama.com/library/gemma4](https://ollama.com/library/gemma4) | several GB, see the Ollama page for the exact size | `~/.ollama/models` |
-| Whisper `small` (CPU) or `large-v3-turbo` (GPU) | Speech to text | The backend, on the first recording | Hugging Face, via the `faster-whisper` package | about 0.5 GB (`small`) or 1.6 GB (`large-v3-turbo`) | `~/.cache/huggingface` |
-
-Notes:
-
-- Install Ollama from <https://ollama.com/download> (macOS, Windows, Linux). After installation `ollama serve` runs
-  in the background; `start.sh` starts it if it is not running.
-- No Hugging Face account or token is needed for these two models.
-- After the first run everything works without an internet connection.
-- To use another model, pull it with Ollama and start with `LLM_MODEL=<name> ./start.sh`. The measured results in
-  this repository were obtained with Gemma 4 E4B (`google/gemma-4-E4B-it` on Hugging Face); other models behave
-  differently, see `demo-lauf/Gold-Vergleich.pdf`.
-- On a laptop without a GPU expect a few seconds per answer for the language model and for Whisper `small`.
-  Set `WHISPER_MODEL=large-v3-turbo` for better transcripts if you have a GPU.
-- The iPhone app uses the same model as an on-device file (`litert-community/gemma-4-E4B-it-litert-lm` on
-  Hugging Face). It is not needed for this web demo.
-
-### Settings
+## Settings
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `LLM_BASE_URL` | `http://127.0.0.1:11434/v1` | Any OpenAI-compatible local server (Ollama, llama.cpp `llama-server`, LM Studio, vLLM) |
+| `LLM_BASE_URL` | `http://127.0.0.1:11434/v1` | Any OpenAI-compatible server (Ollama, llama.cpp, LM Studio, vLLM, Modal) |
 | `LLM_MODEL` | `gemma4:e4b` | Model name on that server |
-| `WHISPER_MODEL` | `large-v3-turbo` with a GPU, otherwise `small` | faster-whisper model |
-| `WHISPER_DEVICE` | `auto` | `cuda` or `cpu` |
-| `BACKEND_URL` | `http://127.0.0.1:8000` | Where the website finds the backend |
+| `LLM_API_KEY` | `lokal` | Bearer key (only needed for Modal) |
+| `WHISPER_MODEL` | `large-v3-turbo` with GPU, else `small` | faster-whisper model |
 
-The server must support JSON-schema constrained output (`response_format: json_schema`); Ollama, llama.cpp and vLLM do.
+## Using the demo
 
-### Using the demo
-
-1. Tap the app icon, describe the incident once (or skip), choose the protocol.
+1. Tap the app icon, answer the initial assessment (attack / violence, CBRN hazard), choose the protocol.
 2. Add a patient and hold the red button while speaking, or type with the keyboard button.
-3. The app shows what it understood, the findings with their quotes, and either a follow-up question or the category.
-4. The language pill ("Auto") fixes the spoken language if automatic detection picks the wrong one.
-5. Tap the logo to start over.
+3. The app shows the findings with their quotes and either a follow-up question or the category.
 
-The microphone only works on `localhost` or over HTTPS (browser rule).
-
-## Tests
-
-```bash
-PYTHONPATH=core backend/.venv/bin/python -m pytest -q core/tests      # 15 unit tests, no model needed
-```
+The microphone only works on `localhost` or over HTTPS.
 
 ## Training and evaluation
 
 The demo runs on the unchanged Gemma 4 E4B. Our work went into three things:
 
-1. **Building and voicing data** – test sets and 1,502 training cases in 12 languages (`training/audio/`).
-2. **Searching for the best architecture** around a small model in an overnight run (`training/optimierung/`).
-3. **LoRA fine-tuning** (rank 16, on extraction turns derived from the training split) of several small models in
-   that run. It did not help significantly: with our architecture the base model was already at the ceiling
-   (report, section 5.5: Gemma 4 E4B 1.000 vs. 0.994 on `hard-dev`, not significant). We therefore ship the base
-   model, which also keeps the export to the phone simple. The fine-tuning scripts and adapters ran on a university
-   cluster and are not part of this repository.
+1. **Data**: dialogue test sets and 1,502 checked training cases in 12 languages, also as speech with incident noise.
+2. **Architecture search** around a small model in an overnight run (`training/optimierung/`).
+3. **LoRA fine-tuning** (rank 16) of several small models in that run. It did not help significantly: with our
+   architecture the base model was already at the ceiling (Gemma 4 E4B 1.000 vs. 0.994 on `hard-dev`), so we ship
+   the base model. The fine-tuning ran on a university cluster; scripts and adapters are not included.
 
 | Path | What it does | Runs locally? |
 |---|---|---|
-| `training/eval_lokal.py` | Runs the triage core as a dialogue on a test set with your local model and reports accuracy, missed reds and questions per case | yes |
-| `training/daten/` | Dialogue test sets (`hard-dev`, `hard-test`, `hard2-*`, `hard-test-asr`): first utterance, hidden answers per finding, expected category | data |
-| `training/audio/daten/train.jsonl` | 1,502 checked training cases in 12 languages (prepared for an audio LoRA, not yet trained) | data |
-| `training/audio/trainingsfaelle.py` | Generates those cases: draws the ground truth in code, lets a model phrase it, verifies it with a second pass | needs Modal |
-| `training/audio/vertonen.py` | Turns cases into speech (Piper, XTTS-v2) with and without incident noise | needs Modal |
-| `training/audio/stt_test.py` | Speech-to-text benchmark across Whisper sizes | needs Modal |
-| `training/optimierung/` | The overnight run: programme, experiment runner (`lauf.py`), pipelines, per-run results (`ergebnisse.jsonl`), report with plots (`aus_homeserver/BERICHT.md`) | needs Modal |
-| `training/modal_backend.py` | The cloud backend we used during development (vLLM + Whisper on Modal), for reference | needs Modal |
-
-Local evaluation:
+| `training/eval_lokal.py` | Runs the triage core as a dialogue on a test set and reports accuracy, missed reds and questions per case | yes |
+| `training/daten/` | Dialogue test sets (`hard-dev`, `hard-test`, `hard2-*`, `hard-test-asr`) | data |
+| `training/audio/daten/train.jsonl` | 1,502 checked training cases in 12 languages | data |
+| `training/audio/trainingsfaelle.py` | Generates those cases: ground truth drawn in code, phrased by a model, verified by a second pass | Modal |
+| `training/audio/vertonen.py` | Turns cases into speech (Piper, XTTS-v2) with and without incident noise | Modal |
+| `training/audio/stt_test.py` | Speech-to-text benchmark across Whisper sizes | Modal |
+| `training/optimierung/` | The overnight run: programme, runner, pipelines, results, report with plots (`aus_homeserver/BERICHT.md`) | Modal |
+| `training/modal_backend.py` | The cloud backend we used during development (vLLM + Whisper on Modal), for reference | Modal |
 
 ```bash
-backend/.venv/bin/python training/eval_lokal.py --set hard-dev --n 40      # quick sample
-backend/.venv/bin/python training/eval_lokal.py --set hard-test            # full test set, 250 cases
-backend/.venv/bin/python training/eval_lokal.py --set hard-dev --demo      # with the relaxed demo switches
+backend/.venv/bin/python training/eval_lokal.py --set hard-dev --n 40     # quick sample with your local model
+backend/.venv/bin/python training/eval_lokal.py --set hard-test           # full test set, 250 cases
+PYTHONPATH=core backend/.venv/bin/python -m pytest -q core/tests          # unit tests, no model needed
 ```
 
-The scripts marked "needs Modal" are included as the record of how data and results were produced. They expect a
-Modal account and, in part, a Supabase project, and some paths refer to the layout of our development repository.
+The scripts marked "Modal" are the record of how data and results were produced; they expect a Modal account and
+partly a Supabase project, and some paths refer to our development repository. Third-party data used in the
+overnight run (TRIAGE benchmark, Syn-STARTS, TriageEdge) is not included, see `training/optimierung/daten/README.md`.
 
-Headline result of the overnight run (details and confidence intervals in `training/optimierung/aus_homeserver/BERICHT.md`):
-on `hard-test` (250 cases, 118 red, never looked at during development) the core with Gemma-4 E4B reached an accuracy
-of 0.972 and missed 0 of 118 red patients, with 1.08 follow-up questions per case.
-
-Third-party data used in the overnight run (TRIAGE benchmark, Syn-STARTS, TriageEdge) is not included; see
-`training/optimierung/daten/README.md`. Our own test sets are in `training/daten/`.
-
-## Demo switches
-
-The demo relaxes three things compared with the measured standard configuration (`demo/src/lib/kernTexte.ts`):
-
-- A patient described as lying, trapped, unconscious or carried counts as not walking; the app does not ask again.
-- Critical bleeding or a respiratory rate above 30 or below 10 gives red even if the patient can walk. This departs
-  from the mSTaRT order (walking first) and is switched off by default in the core (`alarm_vor_gehen`).
-- "Above 35 per minute" is accepted as a respiratory rate (`zahl_ungefaehr`).
+**Headline result** (`training/optimierung/aus_homeserver/BERICHT.md`): on `hard-test` (250 cases, 118 red, never
+looked at during development) the core with Gemma 4 E4B reached an accuracy of 0.972, missed 0 of 118 red patients
+and asked 1.08 follow-up questions per case.
 
 ## Limits
 
-- Research prototype, not a medical device. Do not use it on real patients.
-- Speech recognition degrades in noise; a wrong transcript can lead to an extra question.
-- Local setup: website, backend, Whisper on CPU and the triage core were tested together on Linux. The call to the
-  language model was tested against a stand-in server, not against Ollama itself; all measured results come from the
-  same core running on vLLM (`training/modal_backend.py`). Speed depends on your hardware.
-
-## AI agent sessions
-
-`sessions/collect_sessions.py` is the organisers' script. Run it in the project folder on every machine the team
-used; it writes `sessions.zip`. The archive is not part of this repository because the transcripts are unredacted
-and large. Check it for secrets before submitting.
+Research prototype, not a medical device. Do not use it on real patients.
